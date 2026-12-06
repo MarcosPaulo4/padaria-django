@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Padaria Online{% endblock %}</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:Arial,sans-serif;margin:0;background:#fff8ee;color:#3b2a1a}
+    header{background:#8b5a2b;color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+    header a{color:#fff;text-decoration:none;margin-left:1.2rem}
+    header a:hover{text-decoration:underline}
+    .badge{background:#d98324;border-radius:12px;padding:0 .5rem;font-size:.85rem}
+    main{max-width:1000px;margin:2rem auto;padding:0 1rem}
+    .faixa{background:#f3e0c3;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+    .filtros a{display:inline-block;margin:0 .3rem .5rem 0;padding:.35rem .9rem;border-radius:20px;background:#fff;color:#8b5a2b;text-decoration:none;border:1px solid #d9b98c}
+    .filtros a.ativo{background:#8b5a2b;color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+    .card{background:#fff;border-radius:10px;padding:1rem;box-shadow:0 2px 6px #0002}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+    .sem-foto{height:150px;border-radius:8px;background:#f3e0c3;display:flex;align-items:center;justify-content:center;font-size:3rem}
+    .btn{display:inline-block;background:#d98324;color:#fff;padding:.5rem 1rem;border-radius:6px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+    .btn:hover{background:#b86d1a}
+    .btn-sec{background:#8b5a2b}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+    td,th{padding:.6rem;border-bottom:1px solid #eee;text-align:left}
+    th{background:#f3e0c3}
+    input,select{padding:.5rem;width:100%;margin:.3rem 0;border:1px solid #ccc;border-radius:6px}
+    form p{margin:.8rem 0}
+    .errorlist{color:#b00020;list-style:none;padding:0;margin:.2rem 0}
+    footer{text-align:center;padding:2rem;color:#7a6650;font-size:.9rem}
+  </style>
+</head>
+<body>
+<header>
+  <strong>🥖 Padaria Online</strong>
+  <nav>
+    <a href="{% url 'home' %}">Cardápio</a>
+    <a href="{% url 'carrinho' %}">Carrinho <span class="badge">{{ carrinho_qtd }}</span></a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Padaria Online · Funcionamento: 06:00 às 20:00 · Retire sem fila ou receba em casa</footer>
+</body>
+</html>

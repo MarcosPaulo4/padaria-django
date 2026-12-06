@@ -1,0 +1,33 @@
+{% extends 'loja/base.html' %}
+{% block content %}
+<div class="faixa">
+  <strong>Sem fila, sem deslocamento.</strong>
+  Monte seu pedido aqui, escolha um horário para retirar ou peça a entrega.
+</div>
+
+<h2>Nossos produtos</h2>
+<div class="filtros">
+  <a href="{% url 'home' %}" class="{% if not categoria_ativa %}ativo{% endif %}">Todos</a>
+  {% for c in categorias %}
+    <a href="?categoria={{ c.id }}" class="{% if categoria_ativa == c.id|stringformat:'s' %}ativo{% endif %}">{{ c.nome }}</a>
+  {% endfor %}
+</div>
+
+<div class="grid">
+  {% for p in produtos %}
+  <div class="card">
+    {% if p.imagem %}
+      <img src="{{ p.imagem.url }}" alt="{{ p.nome }}">
+    {% else %}
+      <div class="sem-foto">🍞</div>
+    {% endif %}
+    <h3>{{ p.nome }}</h3>
+    <p>{{ p.descricao }}</p>
+    <strong>R$ {{ p.preco }}</strong><br><br>
+    <a class="btn" href="{% url 'adicionar' p.id %}">Adicionar</a>
+  </div>
+  {% empty %}
+    <p>Nenhum produto disponível no momento.</p>
+  {% endfor %}
+</div>
+{% endblock %}

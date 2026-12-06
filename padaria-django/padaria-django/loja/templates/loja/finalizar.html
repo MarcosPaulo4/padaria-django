@@ -1,0 +1,16 @@
+{% extends 'loja/base.html' %}
+{% block titulo %}Finalizar pedido - Padaria Online{% endblock %}
+{% block content %}
+<h2>Finalizar pedido</h2>
+<table>
+  {% for i in itens %}
+  <tr><td>{{ i.qtd }}x {{ i.produto.nome }}</td><td>R$ {{ i.subtotal|floatformat:2 }}</td></tr>
+  {% endfor %}
+</table>
+<p>Total: <strong>R$ {{ total|floatformat:2 }}</strong></p>
+
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Confirmar pedido</button>
+</form>
+{% endblock %}

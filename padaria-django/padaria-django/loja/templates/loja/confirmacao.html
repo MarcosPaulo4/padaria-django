@@ -1,0 +1,18 @@
+{% extends 'loja/base.html' %}
+{% block titulo %}Pedido recebido - Padaria Online{% endblock %}
+{% block content %}
+<h2>Pedido #{{ pedido.id }} recebido! ✅</h2>
+<p>Obrigada, {{ pedido.nome }}.</p>
+{% if pedido.tipo == 'retirada' %}
+  <p>Retire sem fila às <strong>{{ pedido.horario_retirada|time:"H:i" }}</strong>.</p>
+{% else %}
+  <p>Entregaremos em: <strong>{{ pedido.endereco }}</strong>.</p>
+{% endif %}
+<table>
+  {% for i in pedido.itens.all %}
+  <tr><td>{{ i.quantidade }}x {{ i.produto.nome }}</td><td>R$ {{ i.subtotal|floatformat:2 }}</td></tr>
+  {% endfor %}
+</table>
+<p>Total: <strong>R$ {{ pedido.total|floatformat:2 }}</strong></p>
+<a class="btn" href="{% url 'home' %}">Voltar ao cardápio</a>
+{% endblock %}

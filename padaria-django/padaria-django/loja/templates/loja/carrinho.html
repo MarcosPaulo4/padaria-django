@@ -1,0 +1,28 @@
+{% extends 'loja/base.html' %}
+{% block titulo %}Carrinho - Padaria Online{% endblock %}
+{% block content %}
+<h2>Seu carrinho</h2>
+{% if itens %}
+<table>
+  <tr><th>Produto</th><th>Qtd</th><th>Subtotal</th><th></th></tr>
+  {% for i in itens %}
+  <tr>
+    <td>{{ i.produto.nome }}</td>
+    <td>
+      <a href="{% url 'diminuir' i.produto.id %}">−</a>
+      {{ i.qtd }}
+      <a href="{% url 'adicionar' i.produto.id %}">+</a>
+    </td>
+    <td>R$ {{ i.subtotal|floatformat:2 }}</td>
+    <td><a href="{% url 'remover' i.produto.id %}">Remover</a></td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>Total: R$ {{ total|floatformat:2 }}</h3>
+<a class="btn btn-sec" href="{% url 'home' %}">Continuar comprando</a>
+<a class="btn" href="{% url 'finalizar' %}">Finalizar pedido</a>
+{% else %}
+  <p>Seu carrinho está vazio.</p>
+  <a class="btn" href="{% url 'home' %}">Ver cardápio</a>
+{% endif %}
+{% endblock %}
